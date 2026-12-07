@@ -30,7 +30,7 @@ extension Google.YouTube.Video.Details {
             .object(
                 .init([
                     ("snippet", .object(.init(snippet))),
-                    ("status", .object(.init([("privacyStatus", .string(privacy)), ("selfDeclaredMadeForKids", .bool(false))]))),
+                    ("status", .object(.init([("privacyStatus", .string(privacy)), ("selfDeclaredMadeForKids", .bool(false)), ("embeddable", .bool(true))]))),
                 ])
             )
         )

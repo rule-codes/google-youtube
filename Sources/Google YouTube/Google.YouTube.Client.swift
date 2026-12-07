@@ -75,7 +75,7 @@ extension Google.YouTube.Client {
             .object(
                 .init([
                     ("id", .string(id)),
-                    ("status", .object(.init([("privacyStatus", .string("public")), ("selfDeclaredMadeForKids", .bool(false))]))),
+                    ("status", .object(.init([("privacyStatus", .string("public")), ("selfDeclaredMadeForKids", .bool(false)), ("embeddable", .bool(true))]))),
                 ])
             )
         )
