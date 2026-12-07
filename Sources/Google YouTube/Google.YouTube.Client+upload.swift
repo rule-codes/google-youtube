@@ -6,11 +6,14 @@ extension Google.YouTube.Client {
     public func start(_ details: Google.YouTube.Video.Details, size: Int, type: String = "video/mp4", access: String) async throws(Error) -> Upload {
         let answer = try accepted(
             try await answer(
-                .post, Self.uploads + "?uploadType=resumable&part=snippet,status", bearer: access,
+                .post,
+                Self.uploads + "?uploadType=resumable&part=snippet,status",
+                bearer: access,
                 headers: [
                     ("Content-Type", "application/json; charset=UTF-8"), ("X-Upload-Content-Length", "\(size)"), ("X-Upload-Content-Type", type),
                 ],
-                content: details.bytes(privacy: "private").map { Byte($0) })
+                content: details.bytes(privacy: "private").map { Byte($0) }
+            )
         )
         guard let address = answer.header("location") else { throw .unreadable("location") }
         return Upload(address: address, size: size)
@@ -19,9 +22,11 @@ extension Google.YouTube.Client {
     public func send(_ bytes: [Byte], at offset: Int, of upload: Upload) async throws(Error) -> Upload.Progress {
         try await progress(
             try await answer(
-                .put, upload.address,
+                .put,
+                upload.address,
                 headers: [("Content-Type", "video/*"), ("Content-Range", "bytes \(offset)-\(offset + bytes.count - 1)/\(upload.size)")],
-                content: bytes)
+                content: bytes
+            )
         )
     }
 
