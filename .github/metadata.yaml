@@ -1,0 +1,10 @@
+# .github/metadata.yaml
+description: "Upload a video to YouTube over an HTTP client: consent, an access token, a resumable upload in parts, and making the video public."
+topics:
+  - compositions
+  - google
+  - youtube
+homepage: "https://rule.codes"
+readme:
+  family: L
+layer: compositions
