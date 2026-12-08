@@ -1,5 +1,5 @@
 # .github/metadata.yaml
-description: "Upload a video to YouTube over an HTTP client: consent, an access token, a resumable upload in parts, and making the video public."
+description: "YouTube's Data API: upload and publish a channel's video over an HTTP client, and read a video's comments with an API key."
 topics:
   - compositions
   - google
