@@ -1,11 +1,9 @@
 public import IETF_RFC_3339
 
 extension Google.YouTube {
-    /// One comment or reply on a video, as the Data API's comment threads give it.
-    @frozen
+    // UNFROZEN: a Data API record; more of its fields may be read.
     public struct Comment: Sendable, Hashable {
         public let id: String
-        /// The comment this one replies to; nil for a thread's top comment.
         public let parent: String?
         public let author: String
         public let text: String

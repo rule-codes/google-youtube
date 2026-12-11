@@ -1,7 +1,7 @@
 import IETF_RFC_8259
 
 extension Google.YouTube.Video {
-    @frozen
+    // UNFROZEN: the upload details may gain fields, such as tags.
     public struct Details: Sendable, Hashable {
         public let title: String
         public let description: String

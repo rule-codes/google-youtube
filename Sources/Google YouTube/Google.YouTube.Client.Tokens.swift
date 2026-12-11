@@ -1,5 +1,5 @@
 extension Google.YouTube.Client {
-    @frozen
+    // UNFROZEN: an OAuth token answer that may gain fields, such as an expiry.
     public struct Tokens: Sendable, Hashable {
         public let access: String
         public let refresh: String?

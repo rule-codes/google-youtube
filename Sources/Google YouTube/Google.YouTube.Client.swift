@@ -5,7 +5,7 @@ import IETF_RFC_8259
 import IETF_RFC_9110
 
 extension Google.YouTube {
-    @frozen
+    // UNFROZEN: a client that gains operations and settings.
     public struct Client: Sendable {
         public let client: HTTP.Client
         public let credential: Credential

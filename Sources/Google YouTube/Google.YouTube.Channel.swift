@@ -1,5 +1,5 @@
 extension Google.YouTube {
-    @frozen
+    // UNFROZEN: a Data API record; more of its fields may be read.
     public struct Channel: Sendable, Hashable {
         public let id: String
         public let title: String

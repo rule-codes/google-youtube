@@ -12,7 +12,7 @@ extension Google.YouTube.Client {
 }
 
 extension Google.YouTube.Client.Upload {
-    @frozen
+    // UNFROZEN: the states of an upload may grow.
     public enum Progress: Sendable, Hashable {
         case received(Int)
         case done(Google.YouTube.Video)

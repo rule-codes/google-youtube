@@ -2,11 +2,9 @@ import IETF_RFC_3339
 import IETF_RFC_8259
 
 extension Google.YouTube.Comment {
-    /// One page of a video's comment threads: each thread's top comment, then its replies, without empty comments.
-    @frozen
+    // UNFROZEN: a Data API page; more of its fields may be read.
     public struct Page: Sendable, Hashable {
         public let comments: [Google.YouTube.Comment]
-        /// The token that asks for the next page; nil on the last page.
         public let next: String?
 
         public init(comments: [Google.YouTube.Comment], next: String?) {
@@ -17,7 +15,6 @@ extension Google.YouTube.Comment {
 }
 
 extension Google.YouTube.Comment.Page {
-    /// The address of one page of `video`'s comment threads, most relevant first, read with an API key.
     public static func address(of video: String, key: String, after next: String? = nil) -> String {
         Google.YouTube.Client.api + "/commentThreads?"
             + Google.YouTube.Client.form(
@@ -28,7 +25,6 @@ extension Google.YouTube.Comment.Page {
             )
     }
 
-    /// A page as the Data API writes it.
     public init(_ bytes: [UInt8]) throws(Google.YouTube.Client.Error) {
         let members = try Google.YouTube.Client.members(bytes)
         guard let threads = members["items"]?.array else { throw .unreadable("items") }
